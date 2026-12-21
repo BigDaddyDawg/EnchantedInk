@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T19:00:32Z",
+  "generated": "2026-12-21T22:17:33Z",
   "sources": {
     "cards": "LorcanaJSON (https://lorcanajson.org/)",
     "news": "https://www.disneylorcana.com/en-US/news/"
@@ -20,7 +20,7 @@
         "total": 38
       },
       "revealedCount": 38,
-      "blurb": "Illumineer’s Quest: The Great Hunny Rescue — a Pooh-flavored adventure for October 2026.",
+      "blurb": "This magical willy, nilly, silly old bear glimmer knows that an adventure is always better when taken together. Add a few other Hunny characters to your team and he gives them the sweet treat of extra lore.",
       "productUrl": "https://www.disneylorcana.com/en-US/product/great-hunny-rescue"
     },
     {
@@ -37,8 +37,9 @@
         "promo": 0
       },
       "revealedCount": 0,
-      "blurb": "The next chapter after Hyperia City. Details are still swirling in the ink…",
-      "productUrl": "https://www.disneylorcana.com/en-US/product/into-the-inkdark"
+      "blurb": "In the depths of the Inkdark, one meticulous plotter is devising a most ambitious plan. With his corrupt cohort fanning the flames of ambition, this villainous hothead is intent on becoming Lorcana’s fastest-rising threat. Braving a perilous valley of giant glimmers and cavernous mines, you’ll attempt to siphon off enough of his power to prevent disaster.",
+      "productUrl": "https://www.disneylorcana.com/en-US/product/into-the-inkdark",
+      "releaseLabel": "Feb 12, 2027"
     },
     {
       "code": "16",
