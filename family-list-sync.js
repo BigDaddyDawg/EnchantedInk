@@ -42,11 +42,16 @@
     }
   }
 
-  function headers() {
+  async function readHeaders() {
     const key = cfg().anonKey.trim();
+    return window.FamilyVaultAuth
+      ? window.FamilyVaultAuth.headers()
+      : { apikey: key, Authorization: `Bearer ${key}` };
+  }
+
+  async function headers() {
     return {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      ...(await readHeaders()),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     };
@@ -127,10 +132,7 @@
         `&list_type=eq.${encodeURIComponent(listType)}` +
         `&select=item_id`;
       const res = await fetch(url, {
-        headers: {
-          apikey: cfg().anonKey.trim(),
-          Authorization: `Bearer ${cfg().anonKey.trim()}`,
-        },
+        headers: await readHeaders(),
       });
       if (!res.ok) throw new Error(`Family vault fetch failed (${res.status})`);
       const rows = await res.json();
@@ -141,7 +143,7 @@
       if (!ready()) return;
       const res = await fetch(baseUrl(), {
         method: "POST",
-        headers: headers(),
+        headers: await headers(),
         body: JSON.stringify({
           app,
           list_type: listType,
@@ -164,10 +166,7 @@
         `&item_id=eq.${encodeURIComponent(String(itemId))}`;
       const res = await fetch(url, {
         method: "DELETE",
-        headers: {
-          apikey: cfg().anonKey.trim(),
-          Authorization: `Bearer ${cfg().anonKey.trim()}`,
-        },
+        headers: await readHeaders(),
       });
       if (!res.ok) {
         const text = await res.text().catch(() => "");
@@ -261,6 +260,11 @@
       if (!window.supabase?.createClient || channel) return;
       try {
         client = window.supabase.createClient(cfg().url.trim(), cfg().anonKey.trim());
+        if (window.FamilyVaultAuth) {
+          window.FamilyVaultAuth.token().then((t) => {
+            if (t && client) client.realtime.setAuth(t);
+          });
+        }
         channel = client
           .channel(`family-list-${app}-${listType}`)
           .on(
